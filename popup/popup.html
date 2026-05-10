@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZenTime</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⏱</span>
+      <span class="logo-text">Zen<span class="accent">Time</span></span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="focusToggle" title="Focus Mode">🎯</button>
+      <button class="icon-btn" id="openOptions" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Today's total -->
+  <section class="hero-card">
+    <div class="hero-label">Screen Time Today</div>
+    <div class="hero-time" id="totalTime">0h 0m</div>
+    <div class="hero-sub" id="topSite">Loading...</div>
+    <div class="focus-badge hidden" id="focusBadge">🎯 Focus Mode Active</div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="limits">Limits</button>
+    <button class="tab" data-tab="week">Week</button>
+  </nav>
+
+  <!-- TODAY tab -->
+  <section class="tab-panel active" id="tab-today">
+    <div class="section-header">
+      <span>Top Sites</span>
+      <span class="muted" id="dateLabel"></span>
+    </div>
+    <div class="site-list" id="siteList">
+      <div class="empty-state">No activity yet today</div>
+    </div>
+  </section>
+
+  <!-- LIMITS tab -->
+  <section class="tab-panel" id="tab-limits">
+    <div class="section-header">
+      <span>Site Limits</span>
+      <button class="btn-sm" id="addLimitBtn">+ Add</button>
+    </div>
+    <div class="limits-list" id="limitsList">
+      <div class="empty-state">No limits set</div>
+    </div>
+
+    <!-- Add limit form -->
+    <div class="add-form hidden" id="addLimitForm">
+      <input type="text" id="limitDomain" placeholder="e.g. youtube.com" class="input" />
+      <div class="form-row">
+        <input type="number" id="limitMinutes" placeholder="Minutes" class="input input-sm" min="1" max="1440" />
+        <button class="btn-primary" id="saveLimitBtn">Save</button>
+        <button class="btn-ghost" id="cancelLimitBtn">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK tab -->
+  <section class="tab-panel" id="tab-week">
+    <div class="section-header"><span>7-Day Overview</span></div>
+    <div class="week-chart" id="weekChart"></div>
+    <div class="week-stats" id="weekStats"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <button class="footer-btn" id="breakBtn">☕ Take a Break Now</button>
+  </footer>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Blocked – ZenTime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b0b10;
+            --card: #14141c;
+            --border: #1e1e2e;
+            --accent: #7c6ef0;
+            --danger: #f05f7c;
+            --accent2: #56cfb2;
+            --text: #e8e8f0;
+            --muted: #6060a0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 20% 30%, rgba(124, 110, 240, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 35% at 80% 70%, rgba(240, 95, 124, 0.10) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 52px 48px 44px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.5s cubic-bezier(.4, 2, .6, 1) both;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .emoji {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            color: var(--danger);
+        }
+
+        .domain-badge {
+            display: inline-block;
+            background: rgba(240, 95, 124, 0.12);
+            border: 1px solid var(--danger);
+            border-radius: 8px;
+            color: var(--danger);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 5px 16px;
+            margin: 12px 0 20px;
+        }
+
+        .quote-box {
+            background: rgba(124, 110, 240, 0.1);
+            border: 1px solid rgba(124, 110, 240, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 28px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #c0c0e8;
+        }
+
+        .quote-box .quote-author {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .timer-section {
+            margin-bottom: 28px;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .timer {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .reason-focus {
+            color: var(--accent);
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            opacity: 0.88;
+            transform: scale(0.99);
+        }
+
+        .btn-go-back {
+            background: linear-gradient(90deg, var(--accent), #9d8ffd);
+            color: #fff;
+        }
+
+        .btn-settings {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .btn-settings:hover {
+            border-color: var(--muted);
+            color: var(--text);
+        }
+
+        .btn-extend {
+            background: linear-gradient(90deg, rgba(86, 207, 178, 0.2), rgba(124, 110, 240, 0.25));
+            border: 1px solid var(--accent2);
+            color: var(--accent2);
+        }
+
+        .btn-unblock {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        /* Override attempt notice */
+        .override-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <span class="emoji" id="emoji">🚫</span>
+        <h1>Time's Up on <span id="siteTitle">this site</span></h1>
+        <div class="domain-badge" id="domainBadge">loading...</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:20px;" id="reasonText">You've reached your daily limit
+            for this site.</p>
+
+        <div class="quote-box">
+            <div id="quoteText">"The secret of getting ahead is getting started."</div>
+            <div class="quote-author" id="quoteAuthor">– Mark Twain</div>
+        </div>
+
+        <div class="timer-section" id="timerSection">
+            <div class="timer-label">Next reset in</div>
+            <div class="timer" id="countdown">00:00:00</div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-go-back" id="goBackBtn">← Go Back</button>
+            <button class="btn btn-extend hidden" id="extend15Btn">+ Add 15 min and Unblock</button>
+            <button class="btn btn-unblock hidden" id="unblockBtn">Unblock for Today</button>
+            <button class="btn btn-settings" id="openSettingsBtn">⚙️ Adjust Limits in Settings</button>
+        </div>
+        <div class="override-note">Limits reset at midnight each day.</div>
+    </div>
+
+    <script src="blocked.js"></script>
+</body>
+
+</html>

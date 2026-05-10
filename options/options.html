@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenTime – Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <span>⏱</span>
+                <span>Zen<span class="accent">Time</span></span>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item active" data-section="general">⚙️ General</li>
+                <li class="nav-item" data-section="reminders">🔔 Reminders</li>
+                <li class="nav-item" data-section="limits">⏱ Site Limits</li>
+                <li class="nav-item" data-section="whitelist">✅ Whitelist</li>
+                <li class="nav-item" data-section="focus">🎯 Focus Mode</li>
+                <li class="nav-item" data-section="data">📊 Data</li>
+            </ul>
+            <div class="sidebar-version">v1.0.0</div>
+        </nav>
+
+        <!-- Main -->
+        <main class="main">
+
+            <!-- GENERAL -->
+            <section class="section active" id="sec-general">
+                <h2 class="section-title">General Settings</h2>
+                <p class="section-desc">Customize how ZenTime behaves.</p>
+
+                <div class="card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">🔔 Notifications</div>
+                            <div class="setting-desc">Show system notifications when limits are reached</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" id="notifEnabled"><span
+                                class="knob"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">💬 Motivational Quotes</div>
+                            <div class="setting-desc">Show quotes on the blocked page</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" id="quotesEnabled"><span
+                                class="knob"></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REMINDERS -->
+            <section class="section" id="sec-reminders">
+                <h2 class="section-title">Break Reminders</h2>
+                <p class="section-desc">Protect your eyes and mental health with smart reminders.</p>
+
+                <div class="card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">👁️ Break Reminders</div>
+                            <div class="setting-desc">Remind you to take a break after continuous use</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" id="reminderEnabled"><span
+                                class="knob"></span></label>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">⏱ Reminder Interval</div>
+                            <div class="setting-desc">Show reminder after this many minutes of continuous use</div>
+                        </div>
+                        <div class="input-unit">
+                            <input type="number" id="reminderInterval" class="num-input" min="5" max="120" step="5" />
+                            <span class="unit">min</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">😴 Snooze Duration</div>
+                            <div class="setting-desc">How long to snooze the reminder when dismissed</div>
+                        </div>
+                        <div class="input-unit">
+                            <input type="number" id="reminderSnooze" class="num-input" min="1" max="30" />
+                            <span class="unit">min</span>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">☕ Suggested Break</div>
+                            <div class="setting-desc">How long the recommended break should be</div>
+                        </div>
+                        <div class="input-unit">
+                            <input type="number" id="breakDuration" class="num-input" min="1" max="30" />
+                            <span class="unit">min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 <strong>20-20-20 Rule:</strong> Every 20 minutes, look at something 20 feet away for 20 seconds
+                    to reduce eye strain.
+                </div>
+            </section>
+
+            <!-- LIMITS -->
+            <section class="section" id="sec-limits">
+                <h2 class="section-title">Site Limits</h2>
+                <p class="section-desc">Set daily time limits per website. The site will be blocked when you exceed the
+                    limit.</p>
+
+                <div class="card">
+                    <div class="add-limit-form">
+                        <input type="text" id="newLimitDomain" class="text-input"
+                            placeholder="Domain (e.g. youtube.com)" />
+                        <div class="form-row">
+                            <input type="number" id="newLimitMins" class="num-input" placeholder="Minutes" min="1"
+                                max="1440" />
+                            <span class="unit">min/day</span>
+                            <button class="btn-add" id="addLimitBtn">Add Limit</button>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div id="limitsTable" class="site-table">
+                        <div class="empty">No limits set yet. Add one above!</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHITELIST -->
+            <section class="section" id="sec-whitelist">
+                <h2 class="section-title">Whitelist</h2>
+                <p class="section-desc">Sites on the whitelist are never tracked or blocked.</p>
+
+                <div class="card">
+                    <div class="add-limit-form">
+                        <div class="form-row">
+                            <input type="text" id="newWhitelistDomain" class="text-input"
+                                placeholder="Domain (e.g. github.com)" />
+                            <button class="btn-add" id="addWhitelistBtn">Add</button>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div id="whitelistTable" class="site-table">
+                        <div class="empty">No whitelisted sites.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOCUS MODE -->
+            <section class="section" id="sec-focus">
+                <h2 class="section-title">Focus Mode</h2>
+                <p class="section-desc">When active, only allowed sites are accessible. Everything else is blocked.</p>
+
+                <div class="card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">🎯 Focus Mode</div>
+                            <div class="setting-desc">Block all sites except your allowed list</div>
+                        </div>
+                        <label class="toggle"><input type="checkbox" id="focusModeToggle"><span
+                                class="knob"></span></label>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="setting-label" style="margin-bottom:10px">Allowed Sites During Focus</div>
+                    <div class="add-limit-form">
+                        <div class="form-row">
+                            <input type="text" id="newFocusSite" class="text-input" placeholder="e.g. notion.so" />
+                            <button class="btn-add" id="addFocusSiteBtn">Add</button>
+                        </div>
+                    </div>
+                    <div id="focusSiteList" class="tag-list" style="margin-top:12px"></div>
+                </div>
+            </section>
+
+            <!-- DATA -->
+            <section class="section" id="sec-data">
+                <h2 class="section-title">Data Management</h2>
+                <p class="section-desc">Manage your usage data.</p>
+
+                <div class="card">
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">🗑️ Reset Today's Data</div>
+                            <div class="setting-desc">Clear all usage data and unblock all sites for today</div>
+                        </div>
+                        <button class="btn-danger" id="resetTodayBtn">Reset Today</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">🗑️ Reset All Data</div>
+                            <div class="setting-desc">Erase all history, limits, and settings permanently</div>
+                        </div>
+                        <button class="btn-danger" id="resetAllBtn">Reset All</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">💾 Export Data</div>
+                            <div class="setting-desc">Download your usage data as JSON</div>
+                        </div>
+                        <button class="btn-secondary" id="exportBtn">Export JSON</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Save toast -->
+    <div class="toast" id="saveToast">✅ Saved!</div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
